@@ -1,0 +1,62 @@
+name: Build Windows EXE & Setup Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Check Flutter version
+        run: flutter --version
+
+      - name: Generate clean Windows runner
+        shell: pwsh
+        run: |
+          if (!(Test-Path "windows/runner/main.cpp")) {
+            Remove-Item -Recurse -Force windows -ErrorAction SilentlyContinue
+            flutter create --platforms=windows --org com.example --project-name oled_notes .
+          }
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows Release EXE
+        run: flutter build windows --release
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Package OLED_Notes_Setup.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            $iscc = (Get-Command iscc -ErrorAction Stop).Source
+          }
+          & $iscc installer\oled_notes.iss
+
+      - name: Upload Portable Release ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: oled_notes_windows_portable
+          path: build/windows/x64/runner/Release/**
+
+      - name: Upload Setup Installer EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: OLED_Notes_Setup
+          path: dist/OLED_Notes_Setup.exe
