@@ -1,0 +1,48 @@
+name: oled_notes
+description: Ultra-lightweight, offline-first OLED dark-mode note-taking and screen-capture app with full Arabic RTL / English LTR support.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  # Ultra-lightweight local NoSQL storage with optional AES-256 encryption
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  # Security: PIN hashing, secure key storage, biometrics
+  crypto: ^3.0.3
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+  # Unique IDs
+  uuid: ^4.4.0
+  # Desktop window management, sticky notes, system tray, global hotkeys
+  window_manager: ^0.4.3
+  tray_manager: ^0.2.3
+  hotkey_manager: ^0.2.3
+  # Screen capture & image import/export
+  screen_capturer: ^0.2.3
+  image_picker: ^1.1.2
+  file_picker: ^8.1.2
+  # PDF export & sharing
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  share_plus: ^10.0.2
+  # Markdown rendering
+  flutter_markdown: ^0.7.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

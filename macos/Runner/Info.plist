@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ar</string>
+	<key>CFBundleName</key>
+	<string>oled_notes</string>
+	<key>CFBundleDisplayName</key>
+	<string>Notes</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Capture screen regions with one click and attach them to your notes.</string>
+	<key>NSUserNotificationAlertStyle</key>
+	<string>alert</string>
+</dict>
+</plist>
